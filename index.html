@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B-Tree Visualizer</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>B-Tree Visualizer</h1>
+        <p class="subtitle">
+          Interactive visualization of B-Tree data structure operations
+        </p>
+      </header>
+
+      <!-- Control Panel -->
+      <div class="controls">
+        <div class="control-group">
+          <label for="degree">Maximum Degree (Order):</label>
+          <input type="number" id="degree" min="2" max="10" value="3" />
+          <button id="setDegree">Set Degree</button>
+        </div>
+
+        <div class="control-group">
+          <label for="insertValue">Insert Value:</label>
+          <input type="number" id="insertValue" placeholder="Enter number" />
+          <button id="insertBtn">Insert</button>
+        </div>
+
+        <div class="control-group">
+          <label for="deleteValue">Delete Value:</label>
+          <input type="number" id="deleteValue" placeholder="Enter number" />
+          <button id="deleteBtn">Delete</button>
+        </div>
+
+        <div class="control-group">
+          <label for="findValue">Find Value:</label>
+          <input type="number" id="findValue" placeholder="Enter number" />
+          <button id="findBtn">Find</button>
+        </div>
+
+        <div class="control-group">
+          <button id="clearBtn" class="danger">Clear Tree</button>
+          <button id="randomBtn">Insert Random</button>
+        </div>
+      </div>
+
+      <!-- Canvas for B-Tree Visualization -->
+      <div class="canvas-container">
+        <canvas id="btreeCanvas"></canvas>
+      </div>
+
+      <!-- Log Display -->
+      <div class="log-container">
+        <div class="log-header">
+          <h3>Operation Log</h3>
+          <button id="clearLog">Clear Log</button>
+        </div>
+        <div id="log" class="log"></div>
+      </div>
+
+      <!-- Usage Instructions -->
+      <div class="instructions">
+        <h3>Usage Instructions</h3>
+        <ul>
+          <li>
+            <strong>Maximum Degree:</strong> Set the order of the B-Tree
+            (minimum is 2). Changes clear the tree.
+          </li>
+          <li>
+            <strong>Insert:</strong> Add a key to the tree. Watch for node
+            splits when a node exceeds maximum keys.
+          </li>
+          <li>
+            <strong>Delete:</strong> Remove a key from the tree. Observe merges
+            and redistributions.
+          </li>
+          <li>
+            <strong>Find:</strong> Search for a key and highlight its path in
+            the tree.
+          </li>
+          <li>
+            <strong>Clear Tree:</strong> Remove all nodes and start fresh.
+          </li>
+          <li>
+            <strong>Insert Random:</strong> Add a random number between 1 and
+            99.
+          </li>
+        </ul>
+        <p class="note">
+          <strong>Note:</strong> B-Tree properties ensure all leaf nodes are at
+          the same level and each node contains between ⌈m/2⌉-1 and m-1 keys
+          (except root).
+        </p>
+      </div>
+    </div>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
